@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice Processor</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        form {
+            background-color: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        label {
+            display: block;
+            margin-bottom: 10px;
+            color: #555;
+        }
+        input[type="text"], input[type="file"] {
+            width: 100%;
+            padding: 8px;
+            margin-bottom: 20px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            box-sizing: border-box;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 16px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .error {
+            color: #ff0000;
+            margin-top: 10px;
+        }
+        .success {
+            color: #4CAF50;
+            margin-top: 10px;
+        }
+        #result {
+            margin-top: 20px;
+            padding: 20px;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            position: relative;
+        }
+        .divider::before {
+            content: "";
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background-color: #ddd;
+        }
+        .divider span {
+            background-color: white;
+            padding: 0 10px;
+            color: #666;
+            position: relative;
+        }
+    </style>
+</head>
+<body>
+    <h1>Invoice Processor</h1>
+    <form id="invoiceForm">
+        <label for="url">Enter PDF URL:</label>
+        <input type="text" id="url" name="url" placeholder="https://example.com/invoice.pdf">
+        
+        <div class="divider">
+            <span>OR</span>
+        </div>
+        
+        <label for="pdf_file">Upload PDF File:</label>
+        <input type="file" id="pdf_file" name="pdf_file" accept=".pdf">
+        
+        <button type="submit">Process Invoice</button>
+    </form>
+    <div id="result"></div>
+
+    <script>
+        document.getElementById('invoiceForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const resultDiv = document.getElementById('result');
+            resultDiv.innerHTML = '<p>Processing invoice...</p>';
+
+            // Basic validation
+            const urlInput = document.getElementById('url').value;
+            const fileInput = document.getElementById('pdf_file').files.length;
+            if (!urlInput && !fileInput) {
+                resultDiv.innerHTML = '<p class="error">Please provide a URL or upload a PDF file.</p>';
+                return;
+            }
+            if (urlInput && fileInput) {
+                resultDiv.innerHTML = '<p class="error">Please provide either a URL or a file, not both.</p>';
+                return;
+            }
+
+            try {
+                const response = await fetch('/process_invoice', {
+                    method: 'POST',
+                    body: formData
+                });
+
+                const result = await response.json();
+
+                if (response.ok) {
+                    let html = '<h2>Extracted Information:</h2><table style="width:100%; border-collapse: collapse;">';
+                    for (const [key, value] of Object.entries(result)) {
+                        if (value !== null) {
+                            html += `
+                                <tr>
+                                    <td style="padding: 8px; border: 1px solid #ddd; font-weight: bold;">${key.replace(/_/g, ' ').toUpperCase()}</td>
+                                    <td style="padding: 8px; border: 1px solid #ddd;">${value}</td>
+                                </tr>
+                            `;
+                        }
+                    }
+                    html += '</table>';
+                    resultDiv.innerHTML = html;
+                } else {
+                    resultDiv.innerHTML = `<p class="error">Error: ${result.error}</p>`;
+                }
+            } catch (error) {
+                resultDiv.innerHTML = `<p class="error">Error: ${error.message}</p>`;
+            }
+        });
+    </script>
+</body>
+</html>
