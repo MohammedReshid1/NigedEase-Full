@@ -48,11 +48,6 @@ cd ..
 - **AI Services**:
   - Chatbot: http://localhost:5001
   - OCR Invoice Processor: http://localhost:5000
-
-### Default Login Credentials
-- **Email**: `ahmu100000000@gmail.com`
-- **Password**: `admin123`
-
 ---
 
 ## 📋 Prerequisites
@@ -389,18 +384,8 @@ python3 manage.py migrate --fake-initial
 
 ---
 
-## 📄 License
-
-This project is licensed under the MIT License - see the LICENSE file for details.
-
----
-
 ## 🆘 Support
 
 - **Documentation**: Check individual service README files
 - **Issues**: Create an issue in the repository
 - **Email**: Contact the development team
-
----
-
-**Happy coding! 🚀**
