@@ -1,4 +1,4 @@
-# Niged Ease - Complete Retail & Business Management Platform
+# Sira Flow - Complete Retail & Business Management Platform
 
 A comprehensive business management platform built with modern technologies, featuring a React/Next.js frontend and Django microservices backend. Designed for retail businesses to manage inventory, sales, customers, finances, and operations efficiently.
 
@@ -12,7 +12,7 @@ A comprehensive business management platform built with modern technologies, fea
 ```bash
 # Clone the repository
 git clone <repo-url>
-cd niged-ease
+cd sira-flow
 
 # Start backend services
 cd back-end
